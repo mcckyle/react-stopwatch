@@ -1,12 +1,11 @@
 //File name: StopwatchControls.jsx
 //Author: Kyle McColgan
-//Date: 10 November 2026
+//Date: 1 January 2027
 //Description: This file contains the stopwatch controls component for the stopwatch React project.
 
-import React from "react";
 import styles from "./StopwatchControls.module.css";
 
-const StopwatchControls = ({ isRunning, toggle, reset, recordLap }) =>
+function StopwatchControls({ isRunning, toggle, reset, recordLap })
 {
   const primaryLabel = isRunning ? "Pause" : "Start";
 

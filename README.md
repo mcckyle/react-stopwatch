@@ -5,7 +5,7 @@
 
 A simple, modern stopwatch built with **React** and **Vite**.
 
-Designed around a fullscreen digital display and a distraction-free interface. Features include keyboard shortcuts, persistent lap history, lap comparisons, and adaptive light and dark themes.
+Designed around an expansive digital display and a distraction-free interface, with precise timing, persistent lap history, keyboard shortcuts, and adaptive light and dark themes.
 
 [**Live Demo →**](https://mcckyle.github.io/react-stopwatch/)
 
@@ -15,13 +15,12 @@ Designed around a fullscreen digital display and a distraction-free interface. F
 
 ## Features
 
-- Fullscreen digital stopwatch with an expansive time display
-- High-resolution timing using the browser's monotonic clock
-- Centisecond display precision
+- Fullscreen digital stopwatch with centisecond precision
+- High-resolution elapsed-time tracking
 - Start, pause, reset, and lap controls
 - Keyboard shortcuts for common operations
 - Persistent lap history using `localStorage`
-- Individual lap deletion and lap history management
+- Individual lap deletion and history management
 - Lap duration comparisons
 - Fastest and slowest lap highlighting
 - Adaptive light and dark themes
@@ -50,13 +49,12 @@ Designed around a fullscreen digital display and a distraction-free interface. F
 | [React](https://react.dev/) | Component-based user interface |
 | [Vite](https://vite.dev/) | Development server and production builds |
 | JavaScript (ES Modules) | Application logic and stopwatch functionality |
-| CSS | Design system and responsive layouts |
-| CSS Modules | Component-scoped styling |
-| `requestAnimationFrame` | Efficient display synchronization |
+| CSS and CSS Modules | Responsive, component-scoped styling |
 | `performance.now()` | High-resolution monotonic timing |
+| `requestAnimationFrame` | Display synchronization |
 | `localStorage` | Persistent lap history |
 | Vitest | Unit and component testing |
-| React Testing Librarry | Component interaction and accessibility testing |
+| React Testing Library | Component interaction and accessibility testing |
 
 ---
 
@@ -141,7 +139,8 @@ react-stopwatch/
 │   │   └── ThemeContext.jsx
 │   │
 │   ├── utils/
-│   │   └── formatTime.jsx
+│   │   ├── formatTime.jsx
+│   │   └── lapHelpers.jsx
 │   │
 │   ├── __tests__/
 │   │   ├── Stopwatch.test.jsx
@@ -172,15 +171,13 @@ react-stopwatch/
 
 ## Design Principles
 
-The application follows a deliberately minimal design philosophy:
-
 **Time First**
 
-The stopwatch display is the primary focus. Supporting controls and interface elements remain visually secondary.
+The digital display takes priority. Supporting controls and interface elements remain unobtrusive.
 
 **Simplicity**
 
-Every component serves a specific purpose. Unnecessary dependencies and decorative elements are avoided.
+Every component serves a purpose. Unnecessary dependencies and decorative elements are avoided.
 
 **Responsive Design**
 
@@ -188,15 +185,15 @@ The interface adapts naturally to different screen sizes while maintaining a con
 
 **Accessibility**
 
-Semantic HTML, keyboard interaction, visible focus indicators, and reduced-motion preferences are integrated into the application.
+Semantic HTML, keyboard interaction, visible focus indicators, and reduced-motion preferences are integral to the experience.
 
 **Native Styling**
 
-The visual system is built with native CSS and CSS modules, providing component-level styling without the overhead of a UI framework.
+Native CSS and CSS modules provide a lightweight styling architecture without introducing a UI framework.
 
 **Reliable Timing**
 
-Elapsed time is calculated using `performance.now()` rather than animation-frame counts or interval-based accumulation. React rendering is synchronized with the displayed centisecond precision.
+Elapsed time is calculated using the browser's monotonic clock rather than relying on animation-frame counts or interval-based accumulation. Rendering is synchronized with centisecond precision.
 
 ---
 

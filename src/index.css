@@ -17,9 +17,8 @@ body
     min-height: 100vh;
     min-height: 100dvh;
 
+    margin: 0;
     overflow-x: clip;
-    overscroll-behavior: none;
-    touch-action: manipulation;
 
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -31,6 +30,7 @@ body
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
 }
+#root { min-height: 100vh; min-height: 100dvh; }
 :where(img, svg, canvas, video) { display: block; max-width: 100%; }
 :where(button, input, textarea, select) { color: inherit; font: inherit; }
 button { appearance: none; margin: 0; padding: 0; background: none; border: 0; cursor: pointer; }

@@ -1,12 +1,12 @@
 //File name: HelpModal.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 1 January 2027
 //Description: This file contains the Help modal component for the stopwatch React project.
 
-import React, { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import styles from "./HelpModal.module.css";
 
-const shortcuts = Object.freeze([
+const SHORTCUTS = Object.freeze([
   { label: "Start / Pause", keyLabel: "Space" },
   { label: "Record Lap", keyLabel: "L" },
   { label: "Reset", keyLabel: "R" },
@@ -22,7 +22,7 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])'
 ].join(", ");
 
-const HelpModal = ({ onClose }) =>
+function HelpModal({ onClose })
 {
   const modalRef = useRef(null);
   const closeRef = useRef(null);
@@ -170,7 +170,7 @@ const HelpModal = ({ onClose }) =>
         </header>
 
         <ul className={styles.list} aria-label="Keyboard shortcuts">
-          {shortcuts.map(({ label, keyLabel }) => (
+          {SHORTCUTS.map(({ label, keyLabel }) => (
             <li key={label} className={styles.item}>
               <span className={styles.label}>{label}</span>
               <kbd className={styles.kbd}>{keyLabel}</kbd>

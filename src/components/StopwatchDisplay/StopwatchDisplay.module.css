@@ -20,6 +20,7 @@
 
     color: var(--text);
     font-family: var(--font-mono);
+    font-size: inherit;
     font-weight: var(--display-font-weight);
     font-variant-numeric: tabular-nums lining-nums;
     letter-spacing: var(--display-letter-spacing);
@@ -39,10 +40,10 @@
     inline-size: 100%;
     min-inline-size: 0;
     padding-inline: clamp(0.125rem, 0.75vw, 0.75rem);
-    white-space: nowrap;
 
     font-size: var(--display-font-size); /* IMPORTANT: Digits as large as possible. */
     line-height: var(--display-line-height);
+    white-space: nowrap;
 }
 .rowWithHours { font-size: clamp(3rem, 15vw, 24rem); }
 

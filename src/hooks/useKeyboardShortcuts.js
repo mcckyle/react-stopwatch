@@ -1,6 +1,6 @@
 //File name: useKeyboardShortcuts.js
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 1 January 2027
 //Description: This file contains the keyboard shortcut implememtation for the stopwatch React project.
 
 import { useEffect } from "react";
@@ -9,15 +9,27 @@ const EDITABLE_SELECTOR = [
     "input",
     "textarea",
     "select",
-    '[contenteditable="true"]',
-    '[contenteditable="false"]'
+    '[contenteditable="true"]'
+].join(", ");
+const INTERACTIVE_SELECTOR = [
+    "button",
+    "a",
+    '[role="button"]'
 ].join(", ");
 
+//Identify editable interaction targets.
 function isEditableTarget(target)
 {
     return (target instanceof HTMLElement && (target.isContentEditable || target.closest(EDITABLE_SELECTOR) !== null));
 }
 
+//Identify native interaction controls.
+function isInteractiveTarget(target)
+{
+    return ((target instanceof HTMLElement) && (target.closest(INTERACTIVE_SELECTOR) !== null));
+}
+
+//Identify dialog interactions.
 function isDialogTarget(target)
 {
     return ((target instanceof HTMLElement) && (target.closest('[role="dialog"]') !== null));
@@ -37,7 +49,7 @@ export function useKeyboardShortcuts({ onToggle, onReset, onLap, onOpenHelp }) {
             const { target } = event;
 
             //Respect text editing and dialog interactions.
-            if ((isEditableTarget(target) || (isDialogTarget(target))))
+            if ((isEditableTarget(target)) || (isInteractiveTarget(target)) || (isDialogTarget(target)))
             {
                 return;
             }

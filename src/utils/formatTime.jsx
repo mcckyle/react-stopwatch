@@ -1,6 +1,6 @@
 //File name: formatTime.jsx
 //Author: Kyle McColgan
-//Date: 10 November 2026
+//Date: 1 January 2027
 //Description: This file contains a custom formatting helper function built for the stopwatch React project.
 
 const MS_PER_SECOND = 1000;
@@ -22,7 +22,7 @@ export function formatUnit(value, singular, plural)
 
 export function formatTime(ms, includeCentiseconds = false)
 {
-    const safeMs = ms > 0 ? Math.floor(ms) : 0;
+    const safeMs = Number.isFinite(ms) && ms > 0 ? Math.floor(ms) : 0;
 
     //Compute once, then reduce (avoid repeated modulus operations).
     let remaining = safeMs;
@@ -43,8 +43,7 @@ export function formatTime(ms, includeCentiseconds = false)
 
     if (includeCentiseconds)
     {
-        const centiSeconds = Math.floor(remaining / 10);
-        result.centiSeconds = pad(centiSeconds);
+        result.centiSeconds = pad(Math.floor(remaining / 10));
     }
 
     return result;

@@ -1,13 +1,28 @@
 //File name: StopwatchDisplay.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 1 January 2027
 //Description: This file contains the stopwatch display component for the stopwatch React project.
 
-import React from "react";
 import { formatUnit, formatTime } from "../../utils/formatTime";
 import styles from "./StopwatchDisplay.module.css";
 
-const StopwatchDisplay = ({ time }) => {
+//Render individually addressable clock digits.
+function renderDigits(value, prefix)
+{
+  return [...value].map((digit, index) => (
+    <span
+      key={`${prefix}-${index}`}
+      className={styles.digit}
+      data-testid="digit" //For testing purposes...
+      aria-hidden="true"
+    >
+      {digit}
+    </span>
+  ));
+};
+
+function StopwatchDisplay({ time })
+{
   const { hours, minutes, seconds, centiSeconds } = formatTime(time, true);
   const showHours = Number(hours) > 0;
 
@@ -19,23 +34,10 @@ const StopwatchDisplay = ({ time }) => {
     formatUnit(centiSeconds, "centisecond", "centiseconds")
   ].filter(Boolean).join(", ");
 
-  //Render individually addressable clock digits.
-  const renderDigits = (value, prefix) =>
-    [...value].map((digit, index) => (
-        <span
-          key={`${prefix}-${index}`}
-          className={styles.digit}
-          data-testid="digit" //For testing purposes...
-          aria-hidden="true"
-        >
-          {digit}
-        </span>
-    ));
-
   //ISO 8601 duration representation.
   const dateTime =
     `PT${Number(hours)}H${Number(minutes)}M` +
-    `${Number(seconds)}.${String(centiSeconds).padStart(2, "0")}S`;
+    `${Number(seconds)}.${centiSeconds}S`;
 
   return (
     <div className={styles.display}>

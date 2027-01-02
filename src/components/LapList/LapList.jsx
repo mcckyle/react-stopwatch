@@ -1,6 +1,6 @@
 //File name: LapList.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 1 January 2027
 //Description: This file contains the laps component for the stopwatch React project.
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -8,7 +8,21 @@ import { formatTime } from "../../utils/formatTime";
 
 import styles from "./LapList.module.css";
 
-const LapList = ({ laps, onClear, onDelete }) =>
+//Format a lap duration for compact display.
+function formatLapTime({
+  hours,
+  minutes,
+  seconds,
+  centiSeconds
+})
+{
+  return [
+    Number(hours) > 0 ? `${hours}:` : "",
+    `${minutes}:${seconds}.${centiSeconds}`
+  ].join("");
+}
+
+function LapList({ laps, onClear, onDelete })
 {
   const [confirmClear, setConfirmClear] = useState(false);
   const hasComparableLaps = laps.length > 1;
@@ -20,22 +34,15 @@ const LapList = ({ laps, onClear, onDelete }) =>
       lap - (laps[index + 1] ?? 0)
     );
 
-    const comparison = durations.reduce((result, duration) =>
+    if (!durations.length)
     {
-      result.fastestLap = Math.min(result.fastestLap, duration);
-      result.slowestLap = Math.max(result.slowestLap, duration);
-
-      return result;
-    },
-    {
-      fastestLap: Infinity,
-      slowestLap: -Infinity
-    });
+      return { durations, fastestLap: 0, slowestLap: 0 };
+    }
 
     return {
       durations,
-      fastestLap: durations.length ? comparison.fastestLap : 0,
-      slowestLap: durations.length ? comparison.slowestLap : 0
+      fastestLap: Math.min(...durations),
+      slowestLap: Math.max(...durations)
     };
   }, [laps]);
 
@@ -88,7 +95,7 @@ const LapList = ({ laps, onClear, onDelete }) =>
         )}
       </header>
 
-      <ul className={styles.rows}>
+      <ul className={styles.rows} aria-label="Recorded laps">
         {laps.map((lap, index) =>
         {
           const lapNumber = laps.length - index;
@@ -97,18 +104,16 @@ const LapList = ({ laps, onClear, onDelete }) =>
           const formattedLap = formatTime(lap, true);
           const formattedDuration = formatTime(duration, true);
 
-          const isLatest = index === 0;
-          const isFastest = (hasComparableLaps) && (duration === fastestLap);
-          const isSlowest = (hasComparableLaps) && (duration === slowestLap);
-          const formatLapTime = ({ hours, minutes, seconds, centiSeconds }) =>
-            `${Number(hours) > 0 ? `${hours}:` : ""}${minutes}:${seconds}.${centiSeconds}`;
-
           const fullTime = formatLapTime(formattedLap);
           const deltaTime = `+${formatLapTime(formattedDuration)}`;
 
+          const isLatest = index === 0;
+          const isFastest = (hasComparableLaps) && (duration === fastestLap);
+          const isSlowest = (hasComparableLaps) && (duration === slowestLap);
+
           const comparisonLabel = [
-            isFastest && "fastest lap",
-            isSlowest && "slowest lap",
+            isFastest ? "fastest lap" : null,
+            isSlowest ? "slowest lap" : null,
           ].filter(Boolean).join(" and ");
           const rowClassName = [
             styles.lap,

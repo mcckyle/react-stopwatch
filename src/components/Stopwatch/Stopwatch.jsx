@@ -1,9 +1,9 @@
 //File name: Stopwatch.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 1 January 2027
 //Description: This file contains the parent Stopwatch component for the stopwatch React project.
 
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useStopwatch } from "../../hooks/useStopwatch";
 import { loadStoredLaps, persistLaps } from "../../utils/lapHelpers";
 import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
@@ -16,9 +16,8 @@ import HelpModal from "../HelpModal/HelpModal.jsx";
 
 import styles from "./Stopwatch.module.css";
 
-const LAP_STORAGE_KEY = "stopwatch-app-laps"; //Key for browser localStorage.
-
-const Stopwatch = ({ toggleTheme }) => {
+function Stopwatch({ toggleTheme })
+{
   const { time, isRunning, toggle, reset, getCurrentTime } = useStopwatch();
   const { theme } = useTheme();
   const [laps, setLaps] = useState(loadStoredLaps);

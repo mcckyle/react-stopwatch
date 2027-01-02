@@ -1,16 +1,16 @@
 //File name: useStopwatch.js
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 1 January 2027
 //Description: This file contains the stopwatch functions for the stopwatch React project.
 
 import { useEffect, useRef, useState, useCallback } from "react";
 
 const CENTISECOND_MS = 10;
+const DEMO_TIME_MS = (((12 * 60 * 60) + (34 * 60) + 56) * 1000) + 780;
 
 export function useStopwatch()
 {
   //Render state (what React sees) (stored in milliseconds).
-  //const DEMO_TIME_MS = (((12 * 60 * 60) + (34 * 60) + 56) * 1000) + 780;
   //const [elapsedMs, setElapsedMs] = useState(DEMO_TIME_MS);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isRunning, setIsRunning] = useState(false);

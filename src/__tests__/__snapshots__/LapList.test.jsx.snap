@@ -32,6 +32,7 @@ exports[`LapList Component > matches snapshot 1`] = `
       </button>
     </header>
     <ul
+      aria-label="Recorded laps"
       class="_rows_2af36b"
     >
       <li

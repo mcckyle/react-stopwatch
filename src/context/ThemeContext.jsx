@@ -1,9 +1,9 @@
 //File name: ThemeContext.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 1 January 2027
 //Description: This file contains the theming context component for the stopwatch React project.
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useLayoutEffect } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useLayoutEffect } from "react";
 
 const ThemeContext = createContext(undefined);
 const THEME_STORAGE_KEY = "stopwatch-theme";
@@ -19,8 +19,7 @@ const THEME_COLORS = Object.freeze({
 
 function getSystemTheme()
 {
-  const media = window.matchMedia?.(DARK_MEDIA_QUERY);
-  return media?.matches ? THEMES.DARK : THEMES.LIGHT;
+  return window.matchMedia?.(DARK_MEDIA_QUERY).matches ? THEMES.DARK : THEMES.LIGHT;
 }
 
 function getInitialTheme()
@@ -89,18 +88,11 @@ export function ThemeProvider({ children })
   //Toggle and persist the selected theme.
   const toggleTheme = useCallback(() =>
   {
-    setTheme(currentTheme =>
-    {
-      const nextTheme =
-        currentTheme === THEMES.DARK
-          ? THEMES.LIGHT
-          : THEMES.DARK;
-
-      hasManualTheme.current = true;
-      saveTheme(nextTheme);
-      return nextTheme;
-    });
-  }, []);
+    const nextTheme = theme === THEMES.DARK ? THEMES.LIGHT : THEMES.DARK;
+    hasManualTheme.current = true;
+    saveTheme(nextTheme);
+    setTheme(nextTheme);
+  }, [theme]);
 
   //Follow the operating-system preferences until
   //the user explicitly selects a theme.
@@ -120,11 +112,10 @@ export function ThemeProvider({ children })
 
     const handleSystemTheme = event =>
     {
-      if (hasManualTheme.current)
+      if (!hasManualTheme.current)
       {
-        return;
+        setTheme(event.matches ? THEMES.DARK : THEMES.LIGHT);
       }
-      setTheme(event.matches ? THEMES.DARK : THEMES.LIGHT);
     };
 
     //Support modern and older browsers.

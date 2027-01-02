@@ -1,21 +1,22 @@
 //File name: StopwatchHeader.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 1 January 2027
 //Description: This file contains the header component for the stopwatch React project.
 
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Clock, Sun, Moon } from "lucide-react";
 import LapList from "../LapList/LapList.jsx";
 import styles from "./StopwatchHeader.module.css";
 
-const StopwatchHeader = ({
+function StopwatchHeader({
   theme,
   toggleTheme,
   laps,
   hasLaps,
   onClearLaps,
   onDeleteLap
-}) => {
+})
+{
   const isDark = theme === "dark";
   const nextThemeLabel = isDark ? "light" : "dark";
 

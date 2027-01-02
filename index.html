@@ -62,8 +62,7 @@
 
         if (!theme)
         {
-          const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)");
-          theme = prefersDark?.matches ? "dark" : "light";
+          theme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
 
         root.dataset.theme = theme;
